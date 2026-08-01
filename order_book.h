@@ -47,7 +47,7 @@ public:
 
     // Reduce quantity of a resting order.
     // Increasing quantity or changing price is not supported (cancel + re-add instead).
-    // Returns false if order_id not found or new_quantity >= current quantity.
+    // Returns false if order_id not found or new_quantity >= current quantity, true otherwise
     bool modify_order(uint64_t order_id, uint64_t new_quantity);
 
     // ── Queries ───────────────────────────────────────────────────────────────
@@ -59,6 +59,8 @@ public:
     double best_ask() const;
 
     // Remaining quantity of a resting order. Returns 0 if not found.
+	// NOTE: 0 can mean "not found" or fully filled too, but the latter is resolved off so it means the former.
+	// Requires an `Option<T>` solution if differentiation needed
     uint64_t order_quantity(uint64_t order_id) const;
 
     // True if no resting orders on either side.
