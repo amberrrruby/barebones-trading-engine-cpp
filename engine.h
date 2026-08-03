@@ -29,7 +29,7 @@ using InputEvent = std::variant<NewOrderEvent, CancelOrderEvent, ModifyOrderEven
 // Engine emits these downstream — to a risk system, market data feed,
 // execution reports, etc. Consumers subscribe via the OutputHandler callback.
 
-enum class RejectReason { ORDER_NOT_FOUND, INVALID_QUANTITY };
+enum class RejectReason { ORDER_NOT_FOUND, INVALID_QUANTITY }; // TODO: implement to string
 
 struct OrderAck {
     uint64_t order_id;
