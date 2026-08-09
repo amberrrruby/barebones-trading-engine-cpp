@@ -87,7 +87,7 @@ EventLogger::EventLogger(const std::string& path) : file_(path) {}
 
 // Returns an OutputHandler bound to this logger.
 // Pass this to Engine's constructor.
-Engine::OutputHandler EventLogger::handler() {
+OutputHandler EventLogger::handler() {
 	return [this](const OutputEvent& ev) { this->log(ev); }; // or this?
 }
 
@@ -162,7 +162,7 @@ void EventLogger::log(const OutputEvent& event) {
 
 Simulator::Simulator(const std::string& input_path, const std::string& log_path, LatencyRecorder& rec)
 	: logger_(EventLogger{ log_path }),
-	engine_(Engine{ this->logger_.handler() }),
+	engine_(this->logger_.handler()),
 	reader_(EventReader{ input_path }),
 	rec_(rec) {}
 

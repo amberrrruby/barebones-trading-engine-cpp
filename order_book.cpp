@@ -1,9 +1,9 @@
 #include "order_book.h"
 
-std::vector<Trade> OrderBook::add_ask_order(const Order& order) {
+void OrderBook::add_ask_order(const Order& order, std::vector<Trade>& result) {
 	auto& my_orderbook = this->orderbook_ask;
 	auto& opposing_orderbook = this->orderbook_bid;
-	std::vector<Trade> result{ };
+	result.clear();
 	uint64_t quantity = order.quantity;
 	if (order.type == OrderType::MARKET) {
 		while (quantity && !opposing_orderbook.empty()) {
@@ -75,17 +75,24 @@ std::vector<Trade> OrderBook::add_ask_order(const Order& order) {
 				quantity,
 				this->current_time++
 			};
-			auto list_it = my_orderbook[order.price].insert(my_orderbook[order.price].end(), residual_order);
+			if (my_orderbook.find(order.price) == my_orderbook.end()) {
+				my_orderbook.emplace(
+					std::piecewise_construct,
+					std::forward_as_tuple(order.price),
+					std::forward_as_tuple(&this->resource_)
+				);
+			}
+			auto& bucket = my_orderbook.at(order.price);
+			auto list_it = bucket.insert(bucket.end(), residual_order);
 			id_to_order[order.order_id] = list_it;
 		}
 	}
-	return result;
 }
 
-std::vector<Trade> OrderBook::add_bid_order(const Order& order) {
+void OrderBook::add_bid_order(const Order& order, std::vector<Trade>& result) {
 	auto& my_orderbook = this->orderbook_bid;
 	auto& opposing_orderbook = this->orderbook_ask;
-	std::vector<Trade> result{ };
+	result.clear();
 	uint64_t quantity = order.quantity;
 	if (order.type == OrderType::MARKET) {
 		while (quantity && !opposing_orderbook.empty()) {
@@ -157,17 +164,26 @@ std::vector<Trade> OrderBook::add_bid_order(const Order& order) {
 				quantity,
 				this->current_time++
 			};
-			auto list_it = my_orderbook[order.price].insert(my_orderbook[order.price].end(), residual_order);
+			if (my_orderbook.find(order.price) == my_orderbook.end()) {
+				my_orderbook.emplace(
+					std::piecewise_construct,
+					std::forward_as_tuple(order.price),
+					std::forward_as_tuple(&this->resource_)
+				);
+			}
+			auto& bucket = my_orderbook.at(order.price);
+			auto list_it = bucket.insert(bucket.end(), residual_order);
 			id_to_order[order.order_id] = list_it;
 		}
 	}
-	return result;
 }
 
-std::vector<Trade> OrderBook::add_order(const Order& order) {
-	return (order.side == Side::ASK)
-		? OrderBook::add_ask_order(order)
-		: OrderBook::add_bid_order(order);
+void OrderBook::add_order(const Order& order, std::vector<Trade>& out) {
+	if (order.side == Side::ASK) {
+		OrderBook::add_ask_order(order, out);
+	} else {
+		OrderBook::add_bid_order(order, out);
+	}
 }
 
 bool OrderBook::cancel_order(uint64_t order_id) {
@@ -176,14 +192,14 @@ bool OrderBook::cancel_order(uint64_t order_id) {
 	Order& order = *it;
 	if (order.side == Side::ASK) {
 		// erase the linked list node
-		std::list<Order>& bucket = this->orderbook_ask[order.price];
+		auto& bucket = this->orderbook_ask[order.price];
 		bucket.erase(it);
 		if (bucket.empty()) { this->orderbook_ask.erase(order.price); }
 		// delete entry from the orderbook
 		id_to_order.erase(order_id);
 	} else {
 		// erase the linked list node
-		std::list<Order>& bucket = this->orderbook_bid[order.price];
+		auto& bucket = this->orderbook_bid[order.price];
 		bucket.erase(it);
 		if (bucket.empty()) { this->orderbook_bid.erase(order.price); }
 		// delete entry from the orderbook

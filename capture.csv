@@ -1,0 +1,49 @@
+Name,Exclusive secs,Inclusive secs,% Exclusive,% Inclusive,Module,Source File,Source Line
+RtlUserThreadStart,30.0245,30.0245,75,75,ntdll,[unknown],0
+RtlAllocateHeap,2.67649,2.67649,6.68576,6.68576,ntdll,[unknown],0
+RtlFreeHeap,1.21421,1.21421,3.03305,3.03305,ntdll,[unknown],0
+OrderBook::add_bid_order,0.655047,5.48015,1.63628,13.6892,profiling,[unknown],0
+Engine::handle,0.628953,9.95059,1.5711,24.8562,profiling,[unknown],0
+OrderBook::add_ask_order,0.542176,3.7278,1.35434,9.31191,profiling,[unknown],0
+ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_,0.489818,0.489818,1.22355,1.22355,libstdc++-6,[unknown],0
+"std::__detail::_Map_base<unsigned long long, std::pair<unsigned long long const, std::_List_iterator<Order> >, std::pmr::polymorphic_allocator<std::pair<unsigned long long const, std::_List_iterator<Order> > >, std::__detail::_Select1st, std::equal_to<unsigned long long>, std::hash<unsigned long long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, ",0.445079,2.26896,1.11179,5.66778,profiling,[unknown],0
+ZNSt3pmr15__pool_resource5_Pool12try_allocateEv,0.340372,0.340372,0.850236,0.850236,libstdc++-6,[unknown],0
+ZSt13__int_to_charIwyEiPT_T0_PKS0_St13_Ios_Fmtflagsb,0.319213,0.319213,0.797383,0.797383,libstdc++-6,[unknown],0
+ZNSt3pmr15__pool_resource14_M_alloc_poolsEv,0.284497,0.284497,0.710661,0.710661,libstdc++-6,[unknown],0
+"std::_Hashtable<unsigned long long, std::pair<unsigned long long const, std::_List_iterator<Order> >, std::pmr::polymorphic_allocator<std::pair<unsigned long long const, std::_List_iterator<Order> > >, std::__detail::_Select1st, std::equal_to<unsigned long long>, std::hash<unsigned long long>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::erase",0.276286,0.91928,0.690152,2.29633,profiling,[unknown],0
+free,0.264082,0.264082,0.659665,0.659665,ucrtbase,[unknown],0
+ZNSt3pmr28unsynchronized_pool_resource11do_allocateEyy,0.210225,0.806088,0.525133,2.01358,libstdc++-6,[unknown],0
+malloc_base,0.170503,2.84699,0.42591,7.11167,ucrtbase,[unknown],0
+ZNSt3pmr28unsynchronized_pool_resource12_M_find_poolEy,0.166759,0.485973,0.416558,1.21394,libstdc++-6,[unknown],0
+ZNSt3pmr28unsynchronized_pool_resource13do_deallocateEPvyy,0.156912,0.387393,0.391959,0.967693,libstdc++-6,[unknown],0
+aligned_malloc,0.153315,1.65698,0.382976,4.13908,ucrtbase,[unknown],0
+"std::__cxx11::list<Order, std::pmr::polymorphic_allocator<Order> >::insert",0.138423,0.979417,0.345775,2.44655,profiling,[unknown],0
+"std::_Rb_tree<double, std::pair<double const, std::__cxx11::list<Order, std::pmr::polymorphic_allocator<Order> > >, std::_Select1st<std::pair<double const, std::__cxx11::list<Order, std::pmr::polymorphic_allocator<Order> > > >, std::greater<double>, std::allocator<std::pair<double const, std::__cxx11::list<Order, std::pmr::polymorphic_allocator<Order> > > > >::_M_get_insert_unique_pos",0.104724,0.104724,0.261597,0.261597,profiling,[unknown],0
+"std::_Function_handler<void (std::variant<OrderAck, OrderRested, OrderCancelled, ActionRejected, TradeExecuted> const&), main::{lambda(std::variant<OrderAck, OrderRested, OrderCancelled, ActionRejected, TradeExecuted> const&)#1}>::_M_invoke",0.103156,0.103156,0.257679,0.257679,profiling,[unknown],0
+ZNKSt8__detail20_Prime_rehash_policy14_M_need_rehashEyyy,0.102833,0.102833,0.256872,0.256872,libstdc++-6,[unknown],0
+ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_,0.0610025,0.0610025,0.152382,0.152382,libstdc++-6,[unknown],0
+ZnwySt11align_val_t,0.057548,1.71453,0.143753,4.28284,libstdc++-6,[unknown],0
+Engine::process,0.0525473,0.0525473,0.131261,0.131261,profiling,[unknown],0
+ZdlPvy,0.051606,0.051606,0.12891,0.12891,libstdc++-6,[unknown],0
+aligned_free,0.0456166,0.613387,0.113948,1.53222,ucrtbase,[unknown],0
+ZNSt8__detail15_List_node_base9_M_unhookEv,0.0404696,0.0404696,0.101091,0.101091,libstdc++-6,[unknown],0
+ZNSt8__detail15_List_node_base7_M_hookEPS0_,0.0349064,0.0349064,0.0871948,0.0871948,libstdc++-6,[unknown],0
+Znwy,0.0336791,1.41099,0.0841291,3.5246,libstdc++-6,[unknown],0
+free_base,0.0334562,1.24767,0.0835723,3.11663,ucrtbase,[unknown],0
+operator delete,0.0320448,0.0320448,0.0800466,0.0800466,profiling,[unknown],0
+malloc,0.0260128,0.0260128,0.0649789,0.0649789,ucrtbase,[unknown],0
+ZdlPvSt11align_val_t,0.015997,0.629384,0.0399599,1.57218,libstdc++-6,[unknown],0
+_gcclibcxx_demangle_callback,0.015034,0.015034,0.0375543,0.0375543,libstdc++-6,[unknown],0
+ZNSt3_V216generic_categoryEv,0.0145133,0.0145133,0.0362536,0.0362536,libstdc++-6,[unknown],0
+std::__detail::_List_node_base::_M_unhook,0.0139387,0.0139387,0.0348183,0.0348183,profiling,[unknown],0
+std::_Rb_tree_rebalance_for_erase,0.0135555,0.0135555,0.0338611,0.0338611,profiling,[unknown],0
+OrderBook::add_order,0.0105284,0.0105284,0.0262995,0.0262995,profiling,[unknown],0
+ZdlPvySt11align_val_t,0.0056159,0.0056159,0.0140283,0.0140283,libstdc++-6,[unknown],0
+main,0.0050247,10.0082,0.0125515,25,profiling,[unknown],0
+ZdlPv,0.001992,0.001992,0.00497594,0.00497594,libstdc++-6,[unknown],0
+__tmainCRTStartup,0,10.0082,0,25,profiling,[unknown],0
+BaseThreadInitThunk,0,10.0082,0,25,KERNEL32,[unknown],0
+RtlSetThreadSubProcessTag,0,0,0,0,ntdll,[unknown],0
+RtlCreateUnicodeString,0,0,0,0,ntdll,[unknown],0
+ZwWaitForWorkViaWorkerFactory,0,0,0,0,ntdll,[unknown],0
+NtGetTickCount,0,0,0,0,ntdll,[unknown],0

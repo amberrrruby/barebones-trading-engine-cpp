@@ -1,9 +1,10 @@
 #include "order_book.h"
 #include "engine.h"
+#include <assert.h>
 
 // using OutputHandler = std::function<void(const OutputEvent&)>;
 
-Engine::Engine(OutputHandler handler) : handler_(handler) {}
+Engine::Engine(OutputHandler handler) : handler_(handler) { this->trades_buffer_.reserve(8); }
 
 // Process one input event. Never blocks. Never throws.
 // All output is delivered via the handler before this returns.
@@ -26,17 +27,25 @@ void Engine::handle(const NewOrderEvent& ev) {
 		order.order_id,
 		this->ingress_time_
 	});
-	for (const Trade& tr: book_.add_order(order)) {
+	book_.add_order(order, this->trades_buffer_);
+	assert(this->trades_buffer_.capacity() == 8); // performance assert: reallocated
+	for (const Trade& tr: this->trades_buffer_) {
 		handler_(TradeExecuted{
 			tr,
 			this->ingress_time_
 		});
 	}
-	if (uint64_t q = book_.order_quantity(order.order_id); q) {
+	uint64_t filled = std::accumulate(
+		this->trades_buffer_.begin(),
+		this->trades_buffer_.end(),
+		0ULL,
+		[](uint64_t acc, const Trade& t){ return acc + t.quantity; }
+	);
+	if (order.type == OrderType::LIMIT && filled < order.quantity) {
 		handler_(OrderRested{
 			order.order_id,
 			order.price,
-			q
+			order.quantity - filled
 		});
 	}
 }

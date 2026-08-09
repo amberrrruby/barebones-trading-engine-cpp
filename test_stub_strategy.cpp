@@ -14,9 +14,9 @@ int main() {
         engine.process(ev);
     });
 
-    // Test 1: execute_action() submits an order, engine acks it
+    // Test 1: on_start() submits an order, engine acks it
     received.clear();
-    strategy.execute_action();
+    strategy.on_start();
     assert(!received.empty());
     assert(std::holds_alternative<OrderAck>(received[0]));
 
@@ -25,10 +25,10 @@ int main() {
     strategy.react_to_engine(OrderRested{123});
     strategy.react_to_engine(ActionRejected{123, RejectReason::ORDER_NOT_FOUND});
 
-    // Test 3: full loop — execute_action triggers a resting order,
+    // Test 3: full loop — on_start triggers a resting order,
     // feed a matching ask, trade fires, react_to_engine receives TradeExecuted
     received.clear();
-    strategy.execute_action(); // submits BID LIMIT 99.99 qty 10
+    strategy.on_start(); // submits BID LIMIT 99.99 qty 10
     InputEvent ask = NewOrderEvent{Order{456, Side::ASK, OrderType::LIMIT, 99.99, 10, 0}};
     engine.process(ask);
     bool got_trade = std::any_of(received.begin(), received.end(),

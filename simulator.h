@@ -50,7 +50,7 @@ public:
 
     // Returns an OutputHandler bound to this logger.
     // Pass this to Engine's constructor.
-    Engine::OutputHandler handler();
+    OutputHandler handler();
 
     // In-memory log for test assertions.
     const std::vector<OutputEvent>& events() const;
@@ -84,7 +84,7 @@ public:
 
 private:
     EventLogger      logger_;
-    Engine           engine_;
+    Engine<OutputHandler> engine_;
     EventReader      reader_;
 	LatencyRecorder& rec_;
 };

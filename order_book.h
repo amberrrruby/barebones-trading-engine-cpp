@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <list>
 #include <map>
+#include <memory_resource>
 #include <stdexcept>
 #include <unordered_map>
 #include <vector>
@@ -39,7 +40,7 @@ public:
     // Returns all trades generated (empty if order rests unmatched).
     // MARKET orders that can't fully fill are killed (not rested).
     // LIMIT orders that can't fully fill rest on the book.
-    std::vector<Trade> add_order(const Order& order);
+    void add_order(const Order& order, std::vector<Trade>& out);
 
     // Cancel a resting order by ID.
     // Returns true on success, false if order_id not found.
@@ -67,11 +68,12 @@ public:
     bool empty() const;
 
 private:
-	std::map<double, std::list<Order>, std::less<double>> orderbook_ask; // sell
-	std::map<double, std::list<Order>, std::greater<double>> orderbook_bid; // buy
-	std::unordered_map<uint64_t, std::list<Order>::iterator> id_to_order;
+	std::pmr::unsynchronized_pool_resource resource_;
+	std::map<double, std::pmr::list<Order>, std::less<double>> orderbook_ask; // sell
+	std::map<double, std::pmr::list<Order>, std::greater<double>> orderbook_bid; // buy
+	std::pmr::unordered_map<uint64_t, std::pmr::list<Order>::iterator> id_to_order;
 	uint64_t current_time{ 0 };
 
-	std::vector<Trade> add_ask_order(const Order& order);
-	std::vector<Trade> add_bid_order(const Order& order);
+	void add_ask_order(const Order& order, std::vector<Trade>& out);
+	void add_bid_order(const Order& order, std::vector<Trade>& out);
 };
